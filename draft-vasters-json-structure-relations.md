@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-relations-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 0
 area: Web and Internet Transport
@@ -552,8 +552,10 @@ This example demonstrates a library schema with books and authors:
 
 ~~~ json
 {
-  "$schema": "https://json-structure.org/meta/core/v0/#",
+  "$schema": "https://json-structure.org/meta/relations/v0/#",
   "$id": "https://example.com/library",
+  "name": "Library",
+  "$uses": ["JSONStructureRelations"],
   "$root": "#/definitions/Library",
   "definitions": {
     "Library": {
@@ -562,11 +564,11 @@ This example demonstrates a library schema with books and authors:
         "name": { "type": "string" },
         "authors": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Author" }
+          "items": { "type": { "$ref": "#/definitions/Author" } }
         },
         "books": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Book" }
+          "items": { "type": { "$ref": "#/definitions/Book" } }
         }
       },
       "required": ["name", "authors", "books"]
