@@ -20,7 +20,7 @@ don't already know how to do that.
 
 ## Samples
 
-Fourteen worked examples live in
+Seventeen worked examples live in
 [`samples/relations/`](https://github.com/json-structure/primer-and-samples/tree/main/samples/relations)
 in the [primer-and-samples](https://github.com/json-structure/primer-and-samples)
 repository. Each directory contains a `schema.struct.json` that declares the
@@ -31,8 +31,10 @@ Twelve teaching samples introduce the keywords one at a time: single and
 composite identity, identity on a tuple type, both cardinalities, qualified
 relations, scopes over arrays, maps, sets, several collections at once and the
 document root, self-relations, and relations left unscoped because the target
-lives in another system. Two real-world samples — a lending library catalogue
-and an order book — put the whole set to work at once. All fourteen are
+lives in another system. Three further samples illustrate the proposed structural
+bindings: mapping a customer row, splitting a dispatch row, and matching customers by alternate key.
+Two real-world samples — a lending library catalogue
+and an order book — illustrate instance relations. All seventeen are
 catalogued in the
 [samples README](https://github.com/json-structure/primer-and-samples/blob/main/samples/relations/README.md).
 
