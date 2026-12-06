@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
   "$id": "https://json-structure.org/meta/relations/v0/#",
-  "$import": "https://json-structure.org/meta/extended/v0/#",
+  "$import": "https://json-structure.org/meta/core/v0/#",
   "$uses": [
     "JSONStructureImport",
     "JSONStructureValidation"
