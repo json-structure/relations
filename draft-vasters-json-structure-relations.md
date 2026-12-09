@@ -26,6 +26,11 @@ author:
     email: clemensv@microsoft.com
 
 normative:
+  CESQL:
+    title: "CloudEvents SQL Expression Language, Version 1.0.0"
+    author:
+      - org: Cloud Native Computing Foundation
+    target: https://github.com/cloudevents/spec/blob/cesql%40v1.0.0/cesql/spec.md
   RFC2119:
   RFC6901:
   RFC8174:
@@ -37,15 +42,13 @@ normative:
       - fullname: Clemens Vasters
     target: https://json-structure.github.io/core/draft-vasters-json-structure-core.html
 
-informative:
-
-
 --- abstract
 
 This document is an extension to JSON Structure Core. It defines keywords for
 modeling relationships and associations between objects in JSON Structure
 schemas, including the `identity`, `relations`, `targettype`, `cardinality`,
-`scope`, and `qualifiertype` keywords.
+`scope`, and `qualifiertype` keywords. It also defines `constructors` for
+constructing typed values and `matches` for comparing their properties.
 
 --- middle
 
@@ -66,6 +69,8 @@ The key concepts introduced are:
   one or more property values.
 - **Relations**: Declarations that specify how one object type relates to
   another, including cardinality and optional qualifiers.
+- **Structural bindings**: Declarations that copy or compare properties of
+  supplied values. A binding does not declare an instance property.
 
 # Conventions {#conventions}
 
@@ -546,6 +551,121 @@ The resolution mechanism depends on whether the relation declaration includes a
   the document. The application must resolve the reference through external
   means, such as querying a database or service.
 
+# Structural Bindings {#structural-bindings}
+
+The optional `constructors` and `matches` keywords MUST appear only at the
+schema document root. Each is a map from names to declarations of its
+respective kind. A document MAY use either or both. The Relations
+meta-schema offers both through `JSONStructureBindings`, independently of
+`JSONStructureRelations`. Neither feature implies the other.
+
+A *role* names one supplied or constructed value. Binding and role names
+follow the Core identifier rules. Each role declares its `type` by Core type
+reference to a concrete `object` or `tuple`; no `identity` is required.
+A selector is an object with two strings. In a constructor, `input` names an
+entry in `inputs`; in a match, `role` names an entry in `roles`. In both,
+`property` names a direct property of the selected type, after any imports,
+inheritance and selected add-ins have been applied. Both names MUST resolve.
+Tuple properties are selected by name, not position. Alternate names, relation
+names and paths into nested values are not selectors.
+
+## Construction {#binding-construction}
+
+Each entry in `constructors` MUST contain non-empty `inputs` and `outputs` role maps with
+disjoint names. Each output role MUST contain a `properties` map. Its keys
+name properties already declared by the output type; each value is either an
+input selector or a computed assignment. For example, the following
+binding constructs an order from a supplied row:
+
+~~~ json
+{
+  "constructors": {
+    "mapOrder": {
+      "inputs": { "row": { "type": { "$ref": "#/definitions/OrderRow" } } },
+      "outputs": {
+        "order": {
+          "type": { "$ref": "#/definitions/Order" },
+          "properties": { "id": { "input": "row", "property": "order_id" } }
+        }
+      }
+    }
+  }
+}
+~~~
+
+An input selector copies the typed value unchanged; an absent source leaves
+the target absent. Unassigned properties are absent. For **every** conforming
+input combination, the resulting outputs MUST conform to their declared types,
+including tuple completeness, `required` alternatives, nullability and value
+constraints. A copy MUST NOT require a cast, rounding or unit conversion.
+All named outputs are produced together from the same inputs. Construction
+implies no iteration, lookup, inverse, deduplication or storage update.
+
+### Computed assignments {#binding-expressions}
+
+A computed assignment has two required properties: `expression`, a string
+containing one CloudEvents SQL expression {{CESQL}}, and `variables`, a map
+from expression identifiers to input selectors. For example:
+
+~~~ json
+{
+  "expression": "CONCAT_WS(' / ', shop, number)",
+  "variables": {
+    "shop":   { "input": "customer", "property": "displayName" },
+    "number": { "input": "order", "property": "orderNumber" }
+  }
+}
+~~~
+
+For `North Pier` and `A/42`, the result is the string `North Pier / A/42`.
+The same assignment form computes numeric values: `packs * perpack + loose`
+with integer inputs `3`, `12`, and `2` yields the integer `38`.
+
+The variables map supplies the entire evaluation context; there is no
+implicit CloudEvent. Its keys MUST be exactly the value identifiers used in
+the expression. Each selector MUST designate a required, non-null property
+whose domain fits a CESQL scalar: a string, a boolean, or an integer in the
+signed 32-bit range. Values enter the expression as those types, not as
+their serialized spellings. Only CESQL built-ins are available.
+
+The result MUST satisfy the declared output property without an implicit
+assignment cast. If evaluation reports any error, construction MUST fail;
+no fallback value or partial outputs are assigned. As with direct copies,
+the declaration MUST be valid for every conforming input combination.
+{{cesql-summary}} summarizes the expression language.
+
+## Matching {#binding-matching}
+
+Each entry in `matches` MUST contain a `roles` map with exactly two entries and a non-empty
+`equals` array. Each entry has `left` and `right` selectors on opposite roles.
+For example, one comparison might be:
+
+~~~ json
+{
+  "left":  { "role": "order", "property": "customerCode" },
+  "right": { "role": "customer", "property": "code" }
+}
+~~~
+
+The two supplied values match if and only if every pair compares equal.
+Pair order is retained for composite keys. An absent or null operand makes
+that pair false, even when both operands are absent or null. This version
+supports strings, booleans and Core integer types, optionally unioned with
+`null`. After excluding `null`, both operands MUST have the same primitive
+type and MUST NOT require a unit conversion. Strings compare by Unicode
+scalar sequence without normalization or collation; booleans and integers
+compare by value. Matching requires neither a link property nor a lookup by
+identity.
+
+An optional `bounds` map names roles of this match. Each entry MUST specify
+`min`, `max`, or both as non-negative integers; `min` MUST NOT exceed `max`.
+For each fixed occurrence in the opposite role's supplied population, these
+are inclusive limits on the number of matching occurrences in the named
+role's population. Duplicate occurrences count separately; order is immaterial.
+An omitted limit asserts nothing. Populations are supplied by the application,
+not identified by a type. Checking a declaration or matching one pair does
+not validate a population bound.
+
 # Complete Example {#complete-example}
 
 This example demonstrates a library schema with books and authors:
@@ -647,6 +767,8 @@ keyword list:
 - `cardinality`
 - `scope`
 - `qualifiertype`
+- `constructors`
+- `matches`
 
 # Security Considerations {#security-considerations}
 
@@ -664,6 +786,34 @@ document or different documents. Implementations MUST ensure that:
 This document has no IANA actions.
 
 --- back
+
+# CESQL 1.0 expression summary {#cesql-summary}
+
+This appendix summarizes {{CESQL}}, Sections 2 and 3. That specification
+defines the grammar, operator precedence, function signatures, conversions,
+and error semantics. {{binding-expressions}} defines how a constructor
+supplies variables and consumes the result.
+
+- **Operands.** An expression can use named values, signed 32-bit integer
+  literals, single- or double-quoted strings, and `TRUE` or `FALSE`.
+  Value identifiers use lowercase ASCII letters and digits; keywords are
+  case-insensitive. Parentheses group expressions. There are no queries
+  over tables and no `SELECT` or `FROM` clauses.
+- **Arithmetic.** Unary `-` negates. `*`, `/`, and `%` bind more tightly
+  than binary `+` and `-`. Division rounds toward zero; division or
+  remainder by zero reports an error. `ABS` returns an absolute value.
+  CESQL 1.0 has no decimal or floating-point arithmetic.
+- **Strings.** `CONCAT` joins its arguments; `CONCAT_WS` inserts its first
+  argument between the remaining ones. `LOWER`, `UPPER`, and `TRIM`
+  transform text. `LENGTH`, `LEFT`, `RIGHT`, and `SUBSTRING` measure or
+  select characters; positive substring positions start at one.
+- **Predicates.** Comparisons (`=`, `!=` or `<>`, `<`, `<=`, `>`, `>=`),
+  `LIKE`, `IN`, and `EXISTS` produce booleans. `NOT`, `AND`, `OR`, and
+  `XOR` combine boolean expressions. `AND` and `OR` short-circuit.
+- **Evaluation.** Operators and functions apply CESQL's operand conversion
+  rules, not those of a database engine. Evaluation returns a scalar and
+  any errors. Unlike a subscription filter, a constructor need not return
+  a boolean: a string or integer result can be assigned directly.
 
 # Changes from draft-vasters-json-structure-relations-00
 {:numbered="false"}
