@@ -12,23 +12,23 @@ modeling relationships and associations between objects in JSON Structure
 schemas, including the  identity ,  relations ,  targettype ,  cardinality ,
  scope , and  qualifiertype  keywords. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-vasters-json-structure-relations-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.11.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-vasters-json-structure-relations.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1029,7 +1029,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1044,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">JSON Structure: Relations</td>
-<td class="right">June 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Vasters</td>
-<td class="center">Expires 11 December 2026</td>
+<td class="center">Expires 9 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-vasters-json-structure-relations-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-09" class="published">9 June 2026</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-11">11 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1115,7 +1115,7 @@ schemas, including the <code>identity</code>, <code>relations</code>, <code>targ
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 11 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1820,11 +1820,13 @@ means, such as querying a database or service.<a href="#section-5.4-3.2.1" class
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-complete-example" class="section-name selfRef">Complete Example</a>
       </h2>
 <p id="section-6-1">This example demonstrates a library schema with books and authors:<a href="#section-6-1" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-6-2">
+<div class="breakable lang-json sourcecode" id="section-6-2">
 <pre>
 {
-  "$schema": "https://json-structure.org/meta/core/v0/#",
+  "$schema": "https://json-structure.org/meta/relations/v0/#",
   "$id": "https://example.com/library",
+  "name": "Library",
+  "$uses": ["JSONStructureRelations"],
   "$root": "#/definitions/Library",
   "definitions": {
     "Library": {
@@ -1833,11 +1835,11 @@ means, such as querying a database or service.<a href="#section-5.4-3.2.1" class
         "name": { "type": "string" },
         "authors": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Author" }
+          "items": { "type": { "$ref": "#/definitions/Author" } }
         },
         "books": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Book" }
+          "items": { "type": { "$ref": "#/definitions/Book" } }
         }
       },
       "required": ["name", "authors", "books"]
