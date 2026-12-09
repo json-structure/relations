@@ -1092,9 +1092,8 @@ schemas, including the <code>identity</code>, <code>relations</code>, <code>targ
 <p id="section-note.1-2">
         The latest revision of this draft can be found at <span><a href="https://json-structure.github.io/relations/draft-vasters-json-structure-relations.html">https://json-structure.github.io/relations/draft-vasters-json-structure-relations.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-vasters-json-structure-relations/">https://datatracker.ietf.org/doc/draft-vasters-json-structure-relations/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
-<p id="section-note.1-3"></p>
-<p id="section-note.1-4">Source for this draft and an issue tracker can be found at
-        <span><a href="https://github.com/json-structure/relations">https://github.com/json-structure/relations</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">Source for this draft and an issue tracker can be found at
+        <span><a href="https://github.com/json-structure/relations">https://github.com/json-structure/relations</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1217,10 +1216,7 @@ schemas, including the <code>identity</code>, <code>relations</code>, <code>targ
             <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-earlier-editorial-changes" class="internal xref">Earlier Editorial Changes</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1526,11 +1522,11 @@ types, the application searches the map's values, not its keys.<a href="#section
       "properties": {
         "authors": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Author" }
+          "items": { "type": { "$ref": "#/definitions/Author" } }
         },
         "books": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Book" }
+          "items": { "type": { "$ref": "#/definitions/Book" } }
         }
       }
     },
@@ -2016,6 +2012,9 @@ through unintended correlations.<a href="#section-8-2.3.1" class="pilcrow">¶</a
           <p id="appendix-A-1.1.1">Corrected the complete library example: selected the Relations meta-schema
 and feature, named the schema, and used type references for array items.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
 </li>
+        <li class="normal" id="appendix-A-1.2">
+          <p id="appendix-A-1.2.1">Corrected the array item references in the single-scope example.<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
+</li>
       </ul>
 </section>
 </div>
@@ -2037,16 +2036,8 @@ and feature, named the schema, and used type references for array items.<a href=
       </ul>
 </section>
 </div>
-<div id="acknowledgments">
-<section id="appendix-C">
-      <h2 id="name-acknowledgments">
-<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
-      </h2>
-<p id="appendix-C-1">TODO acknowledge.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="authors-addresses">
-<section id="appendix-D">
+<section id="appendix-C">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>

@@ -28,7 +28,6 @@ About This Document
    https://datatracker.ietf.org/doc/draft-vasters-json-structure-
    relations/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/relations.
 
@@ -87,7 +86,6 @@ Table of Contents
    10. Normative References
    Changes from draft-vasters-json-structure-relations-00
    Earlier Editorial Changes
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -340,11 +338,11 @@ Table of Contents
          "properties": {
            "authors": {
              "type": "array",
-             "items": { "$ref": "#/definitions/Author" }
+             "items": { "type": { "$ref": "#/definitions/Author" } }
            },
            "books": {
              "type": "array",
-             "items": { "$ref": "#/definitions/Book" }
+             "items": { "type": { "$ref": "#/definitions/Book" } }
            }
          }
        },
@@ -740,6 +738,8 @@ Changes from draft-vasters-json-structure-relations-00
       meta-schema and feature, named the schema, and used type
       references for array items.
 
+   *  Corrected the array item references in the single-scope example.
+
 Earlier Editorial Changes
 
    *  Added missing BCP 14 references (RFC 2119, RFC 8174).
@@ -747,10 +747,6 @@ Earlier Editorial Changes
    *  Improved phrasing of identity keyword description.
 
    *  Fixed modal placement: "MUST only be used" → "MUST be used only".
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 
