@@ -5,9 +5,9 @@ category: std
 docname: draft-vasters-json-structure-relations-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
-v: 0
+v: 3
 area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
@@ -668,6 +668,12 @@ This document has no IANA actions.
 --- back
 
 # Changes from draft-vasters-json-structure-relations-00
+{:numbered="false"}
+
+- Corrected the complete library example: selected the Relations meta-schema
+  and feature, named the schema, and used type references for array items.
+
+# Earlier Editorial Changes
 {:numbered="false"}
 
 - Added missing BCP 14 references (RFC 2119, RFC 8174).
