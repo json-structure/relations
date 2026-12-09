@@ -12,10 +12,6 @@ area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
 venue:
-  group: TBD
-  type: Working Group
-  mail: TBD
-  arch: TBD
   github: "json-structure/relations"
   latest: "https://json-structure.github.io/relations/draft-vasters-json-structure-relations.html"
 
@@ -291,11 +287,11 @@ Example with a single scope pointing to a property:
       "properties": {
         "authors": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Author" }
+          "items": { "type": { "$ref": "#/definitions/Author" } }
         },
         "books": {
           "type": "array",
-          "items": { "$ref": "#/definitions/Book" }
+          "items": { "type": { "$ref": "#/definitions/Book" } }
         }
       }
     },
@@ -672,6 +668,7 @@ This document has no IANA actions.
 
 - Corrected the complete library example: selected the Relations meta-schema
   and feature, named the schema, and used type references for array items.
+- Corrected the array item references in the single-scope example.
 
 # Earlier Editorial Changes
 {:numbered="false"}
@@ -679,8 +676,3 @@ This document has no IANA actions.
 - Added missing BCP 14 references (RFC 2119, RFC 8174).
 - Improved phrasing of identity keyword description.
 - Fixed modal placement: "MUST only be used" → "MUST be used only".
-
-# Acknowledgments
-{:numbered="false"}
-
-TODO acknowledge.
